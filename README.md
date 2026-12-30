@@ -2,6 +2,8 @@
 
 An agentic RAG system that answers natural-language questions about SEC 10-K filings with source-grounded citations, exposed through both a FastAPI REST interface and a Model Context Protocol (MCP) server — with a streamed, full-stack Next.js chat UI on top.
 
+<img width="959" height="440" alt="Screenshot 2026-12-30 161009" src="https://github.com/user-attachments/assets/e217e214-a6cc-46d9-8672-9b9be6462a44" />
+
 ## In one minute
 
 - **What it is.** Five FY2025 10-K filings, cleaned to their 10-K documents (4,783 chunks) and their tagged XBRL facts (6,089), behind a LangGraph ReAct agent with five tools, a FastAPI streaming API, an MCP server and a Next.js chat UI. Free tiers throughout.
