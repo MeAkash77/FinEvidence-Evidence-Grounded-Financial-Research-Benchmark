@@ -1,0 +1,782 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-09-28T22:10:15+00:00",
+ "benchmark_file": "eval/benchmark.csv",
+ "benchmark_sha256": "fdeda88624cef010e6a8cdfcb216696fa6b67baf5f006f11cc5a65042560bda6",
+ "index_collection": "sec_filings",
+ "index_chunk_count": 4783,
+ "prefix_chars": 60,
+ "summary": {
+  "n_items": 71,
+  "by_method": {
+   "exact": 65,
+   "manual": 3,
+   "prefix": 3
+  },
+  "n_scorable": 71,
+  "n_multi_chunk_groups": 12
+ },
+ "items": {
+  "qa_0001": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_0"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0002": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_1"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0003": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_1"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0004": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_65"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0005": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_305",
+     "AAPL_10K_chunk_308"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0006": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_308"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0007": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_308"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0008": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_307"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0009": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_357",
+     "AAPL_10K_chunk_358"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0010": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_357"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0011": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_371"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0012": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_311"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0013": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_346"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0014": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_302"
+    ]
+   ],
+   "method": "prefix",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0015": {
+   "groups": [
+    [
+     "AMZN_10K_chunk_1"
+    ]
+   ],
+   "method": "prefix",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0016": {
+   "groups": [
+    [
+     "AMZN_10K_chunk_1"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0017": {
+   "groups": [
+    [
+     "AMZN_10K_chunk_38"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0018": {
+   "groups": [
+    [
+     "AMZN_10K_chunk_739",
+     "AMZN_10K_chunk_745"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0019": {
+   "groups": [
+    [
+     "AMZN_10K_chunk_738",
+     "AMZN_10K_chunk_739"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0020": {
+   "groups": [
+    [
+     "AMZN_10K_chunk_736"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0021": {
+   "groups": [
+    [
+     "AMZN_10K_chunk_321"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0022": {
+   "groups": [
+    [
+     "AMZN_10K_chunk_321"
+    ]
+   ],
+   "method": "manual",
+   "n_references": 1,
+   "note": "The reference is the segment net sales table. Its column header ('Year Ended December 31, 2024 2025') sits in the chunk before the rows, so the passage is not a substring of one chunk; chunk 321 holds every row of the table (North America $387,497 $426,305 ... Consolidated) and answers the question."
+  },
+  "qa_0023": {
+   "groups": [
+    [
+     "AMZN_10K_chunk_321"
+    ]
+   ],
+   "method": "manual",
+   "n_references": 1,
+   "note": "Same table as qa_0022 (the three reportable segments are its row labels), same chunk-boundary reason."
+  },
+  "qa_0024": {
+   "groups": [
+    [
+     "AMZN_10K_chunk_319"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0025": {
+   "groups": [
+    [
+     "AMZN_10K_chunk_22"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0026": {
+   "groups": [
+    [
+     "GOOGL_10K_chunk_1"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0027": {
+   "groups": [
+    [
+     "GOOGL_10K_chunk_28"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0028": {
+   "groups": [
+    [
+     "GOOGL_10K_chunk_29",
+     "GOOGL_10K_chunk_357"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0029": {
+   "groups": [
+    [
+     "GOOGL_10K_chunk_80"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0030": {
+   "groups": [
+    [
+     "GOOGL_10K_chunk_562"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0031": {
+   "groups": [
+    [
+     "GOOGL_10K_chunk_406"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0032": {
+   "groups": [
+    [
+     "GOOGL_10K_chunk_406"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0033": {
+   "groups": [
+    [
+     "GOOGL_10K_chunk_406"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0034": {
+   "groups": [
+    [
+     "GOOGL_10K_chunk_416"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0035": {
+   "groups": [
+    [
+     "GOOGL_10K_chunk_41"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0036": {
+   "groups": [
+    [
+     "GOOGL_10K_chunk_340"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0037": {
+   "groups": [
+    [
+     "META_10K_chunk_1"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0038": {
+   "groups": [
+    [
+     "META_10K_chunk_99"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0039": {
+   "groups": [
+    [
+     "META_10K_chunk_22"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0040": {
+   "groups": [
+    [
+     "META_10K_chunk_51"
+    ],
+    [
+     "META_10K_chunk_61"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 2,
+   "note": ""
+  },
+  "qa_0041": {
+   "groups": [
+    [
+     "META_10K_chunk_789"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0042": {
+   "groups": [
+    [
+     "META_10K_chunk_790"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0043": {
+   "groups": [
+    [
+     "META_10K_chunk_793"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0044": {
+   "groups": [
+    [
+     "META_10K_chunk_793"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0045": {
+   "groups": [
+    [
+     "META_10K_chunk_789"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0046": {
+   "groups": [
+    [
+     "META_10K_chunk_58"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0047": {
+   "groups": [
+    [
+     "META_10K_chunk_431"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0048": {
+   "groups": [
+    [
+     "MSFT_10K_chunk_0"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0049": {
+   "groups": [
+    [
+     "MSFT_10K_chunk_425"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0050": {
+   "groups": [
+    [
+     "MSFT_10K_chunk_425"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0051": {
+   "groups": [
+    [
+     "MSFT_10K_chunk_44"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0052": {
+   "groups": [
+    [
+     "MSFT_10K_chunk_477"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0053": {
+   "groups": [
+    [
+     "MSFT_10K_chunk_478"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0054": {
+   "groups": [
+    [
+     "MSFT_10K_chunk_477"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0055": {
+   "groups": [
+    [
+     "MSFT_10K_chunk_598",
+     "MSFT_10K_chunk_599",
+     "MSFT_10K_chunk_604"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0056": {
+   "groups": [
+    [
+     "MSFT_10K_chunk_714"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0057": {
+   "groups": [
+    [
+     "MSFT_10K_chunk_221",
+     "MSFT_10K_chunk_752"
+    ]
+   ],
+   "method": "manual",
+   "n_references": 1,
+   "note": "The reference sentence 'in October 2023 we completed our acquisition of Activision Blizzard, Inc.' has a space before its comma in the cleaned text, which defeats the exact match. Chunk 221 (Item 1) states it; chunk 752 (Note 8) states the fuller 'On October 13, 2023, we completed our acquisition of Activision Blizzard'. Either answers the question, so they form one any-of group."
+  },
+  "qa_0058": {
+   "groups": [
+    [
+     "MSFT_10K_chunk_223"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0059": {
+   "groups": [
+    [
+     "MSFT_10K_chunk_72"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0060": {
+   "groups": [
+    [
+     "GOOGL_10K_chunk_406"
+    ],
+    [
+     "AAPL_10K_chunk_357",
+     "AAPL_10K_chunk_358"
+    ],
+    [
+     "META_10K_chunk_793"
+    ],
+    [
+     "MSFT_10K_chunk_598",
+     "MSFT_10K_chunk_599",
+     "MSFT_10K_chunk_604"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 4,
+   "note": ""
+  },
+  "qa_0061": {
+   "groups": [
+    [
+     "AMZN_10K_chunk_38"
+    ],
+    [
+     "AAPL_10K_chunk_65"
+    ],
+    [
+     "GOOGL_10K_chunk_80"
+    ],
+    [
+     "META_10K_chunk_99"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 4,
+   "note": ""
+  },
+  "qa_0062": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_1"
+    ],
+    [
+     "AMZN_10K_chunk_1"
+    ],
+    [
+     "GOOGL_10K_chunk_1"
+    ],
+    [
+     "MSFT_10K_chunk_0"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 4,
+   "note": ""
+  },
+  "qa_0063": {
+   "groups": [
+    [
+     "GOOGL_10K_chunk_562"
+    ],
+    [
+     "MSFT_10K_chunk_477",
+     "MSFT_10K_chunk_483"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 2,
+   "note": ""
+  },
+  "qa_0064": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_308"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0065": {
+   "groups": [
+    [
+     "GOOGL_10K_chunk_392",
+     "GOOGL_10K_chunk_890"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0066": {
+   "groups": [
+    [
+     "META_10K_chunk_1160"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0067": {
+   "groups": [
+    [
+     "MSFT_10K_chunk_856"
+    ]
+   ],
+   "method": "prefix",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0068": {
+   "groups": [
+    [
+     "GOOGL_10K_chunk_671"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0069": {
+   "groups": [
+    [
+     "MSFT_10K_chunk_856"
+    ],
+    [
+     "GOOGL_10K_chunk_671"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 2,
+   "note": ""
+  },
+  "qa_0070": {
+   "groups": [
+    [
+     "AAPL_10K_chunk_305",
+     "AAPL_10K_chunk_308"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  },
+  "qa_0071": {
+   "groups": [
+    [
+     "AMZN_10K_chunk_738",
+     "AMZN_10K_chunk_739"
+    ]
+   ],
+   "method": "exact",
+   "n_references": 1,
+   "note": ""
+  }
+ }
+}

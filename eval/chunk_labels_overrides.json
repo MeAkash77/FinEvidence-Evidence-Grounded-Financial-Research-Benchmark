@@ -1,0 +1,20 @@
+{
+  "qa_0022": {
+    "groups": [
+      ["AMZN_10K_chunk_321"]
+    ],
+    "note": "The reference is the segment net sales table. Its column header ('Year Ended December 31, 2024 2025') sits in the chunk before the rows, so the passage is not a substring of one chunk; chunk 321 holds every row of the table (North America $387,497 $426,305 ... Consolidated) and answers the question."
+  },
+  "qa_0023": {
+    "groups": [
+      ["AMZN_10K_chunk_321"]
+    ],
+    "note": "Same table as qa_0022 (the three reportable segments are its row labels), same chunk-boundary reason."
+  },
+  "qa_0057": {
+    "groups": [
+      ["MSFT_10K_chunk_221", "MSFT_10K_chunk_752"]
+    ],
+    "note": "The reference sentence 'in October 2023 we completed our acquisition of Activision Blizzard, Inc.' has a space before its comma in the cleaned text, which defeats the exact match. Chunk 221 (Item 1) states it; chunk 752 (Note 8) states the fuller 'On October 13, 2023, we completed our acquisition of Activision Blizzard'. Either answers the question, so they form one any-of group."
+  }
+}

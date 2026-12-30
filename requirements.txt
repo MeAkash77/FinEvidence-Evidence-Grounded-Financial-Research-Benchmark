@@ -1,0 +1,209 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# ── Core LLM / RAG orchestration ──────────────────────────────────────────────
+# langchain         : the main orchestration framework; provides chains,
+#                     retrievers, and memory abstractions that wire everything
+#                     together without boilerplate.
+langchain==1.3.9
+
+# langchain-huggingface: official LangChain integration for Hugging Face
+#                     models.  Provides HuggingFaceEmbeddings, which wraps
+#                     sentence-transformers for local (no-API-key) embedding.
+#                     Split from langchain-community in LangChain v0.2 so that
+#                     HF-specific updates ship independently of the core.
+langchain-huggingface==1.2.1
+
+# sentence-transformers: the underlying library that loads and runs the
+#                     all-MiniLM-L6-v2 model (and any other SBERT-family
+#                     model).  Downloads model weights from the Hugging Face
+#                     Hub on first use and caches them locally (~80 MB for
+#                     MiniLM-L6).  No GPU or API key required — inference
+#                     runs on CPU out of the box.
+# SECURITY: CVE-2026-68770 (GHSA-jhr6-gm9c-rqjv), loading a model from a local
+#           directory bypassed trust_remote_code and ran custom Python, is fixed
+#           in 5.6.0 (taken 2026-10-05; the pin was 5.4.0). This code never sets
+#           trust_remote_code and loads its two models by Hub name. The
+#           retrieval eval on the shipped index was identical before and after
+#           the bump (0 of 71 ranked lists differ, dense and shipped configs).
+sentence-transformers==5.6.0
+
+# langchain-community: third-party loaders, retrievers, and vector-store
+#                     wrappers (e.g. Chroma) that the community maintains.
+#                     Separating "core" from "community" lets LangChain evolve
+#                     the stable API without breaking experimental integrations.
+langchain-community==0.4.1
+
+# langchain-text-splitters: text splitting utilities extracted from langchain
+#                     core in v0.2.  RecursiveCharacterTextSplitter now lives
+#                     here rather than in `langchain.text_splitter`.  Kept as a
+#                     separate package so splitter improvements can be shipped
+#                     independently of the core orchestration framework.
+langchain-text-splitters==1.1.2
+
+# ── Vector store ───────────────────────────────────────────────────────────────
+# chromadb          : an open-source, embedded vector database that runs
+#                     locally with no external service. Ideal for prototyping
+#                     because there is nothing to deploy; swap for Pinecone /
+#                     Weaviate when you need cloud scale.
+# SECURITY: chromadb has open advisories (GHSA-36p7-vc44-83pf,
+#           GHSA-f4j7-r4q5-qw2c, GHSA-xph7-9rjv-w5fr,
+#           GHSA-2wm9-hf6c-p5cr) with NO patched release upstream as of
+#           2026-10-05; the advisory pages list no patched version through
+#           1.5.9. No version bump clears them. All four are in Chroma's
+#           HTTP server (the /api/v2 collection endpoints and the
+#           multi-tenant and SimpleRBAC authorization providers). This
+#           project opens the index in-process (chromadb.PersistentClient
+#           and langchain Chroma with persist_directory), runs no Chroma
+#           server and configures no auth provider, so the vulnerable code
+#           is not reachable from any request; the alerts are dismissed as
+#           not used, and the pin is re-checked at every dependency
+#           refresh. This pin is also
+#           verified to read the prebuilt index shipped in the deployed
+#           Space, so changing it needs an index-compatibility re-check.
+chromadb==1.5.7
+
+# ── Sparse retrieval ───────────────────────────────────────────────────────────
+# rank-bm25          : pure-Python BM25 over the same chunks the dense index
+#                     holds (retrieval/sparse.py).  Matches exact tokens — a
+#                     ticker, "Item 7A", "128,725" — that a 384-dim embedding
+#                     blurs, and is the sparse half of hybrid retrieval.  No
+#                     model, no service; the index is a pickle under data/.
+rank-bm25==0.2.2
+
+# ── Tokenisation ───────────────────────────────────────────────────────────────
+# tiktoken          : OpenAI's fast BPE tokeniser. We use it in the chunker to
+#                     measure chunk sizes in *tokens* rather than characters,
+#                     which is what the model's context window actually counts.
+tiktoken==0.12.0
+
+# ── HTTP / data fetching ───────────────────────────────────────────────────────
+# requests          : de-facto standard HTTP library; used for any supplemental
+#                     REST calls (e.g. fetching market data from a public API).
+requests==2.33.1
+
+# ── Configuration ──────────────────────────────────────────────────────────────
+# python-dotenv     : loads variables from a .env file into os.environ so that
+#                     secrets (API keys) never have to be hard-coded in source.
+python-dotenv==1.2.2
+
+# ── SEC filing ingestion ───────────────────────────────────────────────────────
+# sec-edgar-downloader: a thin wrapper around the SEC EDGAR full-text search
+#                     API. Handles rate limiting, retry logic, and filing
+#                     navigation so our downloader.py stays focused on business
+#                     logic rather than HTTP plumbing.
+sec-edgar-downloader==5.1.0
+
+# ── HTML parsing / cleaning ────────────────────────────────────────────────────
+# beautifulsoup4    : HTML/XML parsing library used by cleaner.py to strip all
+#                     markup from SEC iXBRL filings.  BeautifulSoup handles
+#                     malformed tags, HTML entities, and mixed SGML/HTML
+#                     conventions that are common in EDGAR full-submission files.
+beautifulsoup4==4.14.3
+
+# lxml              : fast C-based XML/HTML parser used as BeautifulSoup's
+#                     backend.  Chosen over the built-in html.parser for its
+#                     speed (~5-10× faster) on the large (500 K+ token) filings
+#                     we ingest, and for its tolerance of malformed markup.
+lxml==6.1.0
+
+# ── LLM provider — Google Gemini ──────────────────────────────────────────────
+# langchain-google-genai: LangChain's official integration for Google's
+#                     Gemini family of models.  Provides ChatGoogleGenerativeAI,
+#                     which wraps the Google GenAI SDK in the standard LangChain
+#                     chat-model interface (invoke, stream, batch).  Kept as a
+#                     separate package so switching to a different provider
+#                     (Anthropic, Mistral) only requires swapping this dependency.
+langchain-google-genai==4.2.1
+
+# google-generativeai: the underlying Google GenAI Python SDK that
+#                     langchain-google-genai calls under the hood.  Pinned
+#                     explicitly so we control the SDK version independently
+#                     of LangChain's minimum requirement.
+google-generativeai==0.8.6
+
+# ── Cross-family eval judge ────────────────────────────────────────────────────
+# langchain-openai  : provides ChatOpenAI, which eval/run_eval.py points at
+#                     Groq's OpenAI-compatible endpoint (base_url override) for
+#                     `--judge-provider groq`.  Required for the reported
+#                     evaluation run: the judge is deliberately a different
+#                     model family from the agent, and 396 judge calls will not
+#                     fit Gemini's 20-requests-per-day free tier.  Preferred
+#                     over langchain-groq so the same wrapper also serves any
+#                     other OpenAI-compatible provider.
+langchain-openai==1.1.14
+
+# ── API layer ──────────────────────────────────────────────────────────────────
+# fastapi           : async web framework for exposing the agent as a REST API.
+#                     Chosen for its automatic OpenAPI docs (great for demos)
+#                     and native async support, which avoids blocking when
+#                     awaiting LLM responses.
+fastapi==0.135.3
+
+# uvicorn           : ASGI server that runs the FastAPI app. The standard
+#                     production-grade choice; supports hot-reload in dev with
+#                     --reload flag.
+uvicorn==0.44.0
+
+# ── MCP server ─────────────────────────────────────────────────────────────────
+# mcp[cli]          : Anthropic's Model Context Protocol Python SDK.  The [cli]
+#                     extra adds the `mcp` command-line tool (mcp dev, mcp run)
+#                     used for local development and inspection.  The core SDK
+#                     provides FastMCP (high-level server API), the Context type
+#                     for lifespan-state injection, and transport implementations
+#                     (stdio, SSE, streamable-http).
+mcp[cli]==1.30.0
+
+# ── MCP client adapter for LangGraph ──────────────────────────────────────────
+# langchain-mcp-adapters: bridges MCP servers and LangChain/LangGraph. Provides
+#                     MultiServerMCPClient which connects to one or more MCP
+#                     servers (stdio, SSE, streamable-HTTP, or WebSocket), runs
+#                     the tools/list RPC, and wraps each returned tool in a
+#                     LangChain StructuredTool. That lets LangGraph's
+#                     create_react_agent consume MCP tools with no code changes
+#                     to the reasoning loop — only the tool *source* changes.
+langchain-mcp-adapters==0.2.2
+
+# ── Evaluation ────────────────────────────────────────────────────────────────
+# ragas             : reference-free and reference-based RAG evaluation
+#                     framework.  We use three of its metrics in eval/run_eval.py:
+#                     faithfulness (is every claim in the answer grounded in the
+#                     retrieved context?), answer_relevancy (does the answer
+#                     actually address the question?), and context_recall (did
+#                     the retriever surface the evidence the ground-truth answer
+#                     depends on?).
+# SECURITY: GHSA-95ww-475f-pr4f (CVE-2026-6587), a server-side request
+#           forgery in src/ragas/metrics/collections/multi_modal_faithfulness/
+#           util.py, has no fixed version as of 2026-10-05 (vulnerable
+#           through 0.4.3). That module is imported nowhere in this
+#           repository (a grep for multi_modal and MultiModal across *.py
+#           finds nothing), and ragas runs only in evaluation
+#           (eval/run_eval.py), never in the API.
+ragas==0.4.3
+
+# datasets          : HuggingFace's tabular dataset library.  RAGAS 0.2 accepts
+#                     a `datasets.Dataset` as its evaluation input, so we build
+#                     one in run_eval.py via `Dataset.from_dict(...)`.  Pinned
+#                     explicitly because newer ragas versions no longer list it
+#                     as a hard dependency, and we need a deterministic import.
+# SECURITY: CVE-2026-66007 (GHSA-379c-qx7v-6h59), path traversal through
+#           file_name metadata in the folder-based dataset builders, is fixed in
+#           5.0.1 (taken 2026-10-05; the pin was 4.8.4). This repository never
+#           calls a folder builder or load_dataset: it only builds an in-memory
+#           Dataset.from_dict in eval/run_eval.py, and datasets runs only in
+#           evaluation, never in the API.
+datasets==5.0.1
+
+# ── Lint / CI ─────────────────────────────────────────────────────────────────
+# flake8            : style and syntax linter, run from .github/workflows/ci.yml
+#                     with relaxed settings (--max-line-length 120 and E501/W503
+#                     ignored) to catch genuine bugs without fighting the
+#                     project's long explanatory comments.
+flake8==7.3.0
+
+# pytest            : test runner used by the CI pytest step.  Listed here so
+#                     the GitHub Actions runner installs it from requirements.txt
+#                     rather than relying on it being pre-installed on the image.
+#                     The step invokes it as `python -m pytest` to avoid PATH
+#                     ambiguity between the site-packages console script and any
+#                     system pytest.
+pytest==9.1.1
